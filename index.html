@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Outbox recovery | Verification report</title>
+<link rel="stylesheet" href="report.css">
+<script src="evidence/report-data.js" defer></script>
+<script src="report.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="brand">
+      <strong><span class="mark" aria-hidden="true">↳</span> Delivery verification</strong>
+      <span class="label">Fictional local test</span>
+    </div>
+    <div class="opening">
+      <div>
+        <h1>Recovered delivery.<br>One stock adjustment.</h1>
+        <p>A lost response made Harbor’s adjustment look unfinished. Replaying it cleared the outbox without changing stock again or touching Ridge.</p>
+      </div>
+      <aside class="outcome" aria-label="Harbor replay result">
+        <span>HARBOR / EVT-0007</span>
+        <strong id="transition"></strong>
+        <small id="effect-note"></small>
+      </aside>
+    </div>
+  </header>
+  <section class="metrics" aria-label="Recorded totals">
+    <div><strong id="accepted"></strong><span>Events accepted</span></div>
+    <div><strong id="deliveries"></strong><span>Delivery attempts</span></div>
+    <div><strong id="effects"></strong><span>Stock adjustments</span></div>
+    <div><strong id="duplicates"></strong><span>Duplicate suppressed</span></div>
+  </section>
+  <section class="sequence" aria-label="Recovery checks">
+    <article><h2>Commit survived exit</h2><p id="crash"></p></article>
+    <article><h2>Only Harbor retried</h2><p id="isolation"></p></article>
+    <article><h2>Ridge matched exactly</h2><p id="ridge"></p></article>
+  </section>
+  <section class="ledger" aria-labelledby="ledger-heading">
+    <div class="ledger-header">
+      <div><h2 id="ledger-heading">Verified event ledger</h2><p>Dispatch attempts and stock effects are counted separately.</p></div>
+      <div class="filters" role="group" aria-label="Filter by tenant">
+        <button type="button" data-tenant="all" aria-pressed="true">All</button>
+        <button type="button" data-tenant="harbor" aria-pressed="false">Harbor</button>
+        <button type="button" data-tenant="ridge" aria-pressed="false">Ridge</button>
+      </div>
+    </div>
+    <p class="visually-hidden" role="status" id="filter-status"></p>
+    <table>
+      <thead><tr><th scope="col">Tenant</th><th scope="col">Event</th><th scope="col">SKU</th><th scope="col">Delivery attempts</th><th scope="col">Stock effect</th><th scope="col">Outbox status</th></tr></thead>
+      <tbody id="event-rows"></tbody>
+    </table>
+  </section>
+  <footer>
+    <details>
+      <summary>How the result was checked</summary>
+      <p id="oracle-note"></p>
+      <p id="control-note"></p>
+    </details>
+    <a href="evidence/result.json">Open captured data <span aria-hidden="true">↗</span></a>
+  </footer>
+  <noscript><p>Enable JavaScript in the offline report or open <a href="evidence/result.json">the captured data</a>.</p></noscript>
+</main>
+</body>
+</html>

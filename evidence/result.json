@@ -1,0 +1,464 @@
+{
+  "fixture": "tenant-outbox-recovery-v1",
+  "controls": {
+    "ingressResponse": "ECONNRESET",
+    "ingressExitCode": 73,
+    "pendingAfterCrash": 1,
+    "retryStatus": 200,
+    "conflictStatus": 409,
+    "noRewriteOnRetryOrConflict": true,
+    "invalidSkuStatus": 400,
+    "unknownTenantStatus": 404,
+    "atomicWriteFailureStatus": 500,
+    "duplicateSubmitStatuses": [
+      200,
+      201
+    ],
+    "expiredLeaseSettleStatus": 409,
+    "crossTenantSettleStatus": 409,
+    "sinkResponse": "ECONNRESET",
+    "ridgeRejectStatus": 503,
+    "queued": 1,
+    "repeatedRedriveQueued": 0,
+    "simultaneousClaimStatuses": [
+      200,
+      204
+    ]
+  },
+  "checkpoint": {
+    "afterCrash": {
+      "inbox": [
+        {
+          "tenant": "harbor",
+          "event_id": "evt-0007",
+          "fingerprint": "B2CFA389967190E9B0938B2C9A80A8FE0B5309C10403C48F6CF4941974E4B467",
+          "receipt": "harbor/evt-0007"
+        }
+      ],
+      "outbox": [
+        {
+          "tenant": "harbor",
+          "event_id": "evt-0007",
+          "sku": "00417",
+          "delta": 7,
+          "state": "pending",
+          "claims": 0,
+          "redrives": 0
+        }
+      ],
+      "effects": [],
+      "inventory": [],
+      "deliveries": []
+    },
+    "beforeRedrive": {
+      "inbox": [
+        {
+          "tenant": "harbor",
+          "event_id": "evt-0007",
+          "fingerprint": "B2CFA389967190E9B0938B2C9A80A8FE0B5309C10403C48F6CF4941974E4B467",
+          "receipt": "harbor/evt-0007"
+        },
+        {
+          "tenant": "harbor",
+          "event_id": "evt-0008",
+          "fingerprint": "20E7ECF56478AC84E602E1FBC6D261C146CF194022C55E29791B8D12D9E8F722",
+          "receipt": "harbor/evt-0008"
+        },
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0007",
+          "fingerprint": "2492C52061FD03225CD76F889535EF47CE2441AFF39FCC286926CCDCAA685D32",
+          "receipt": "ridge/evt-0007"
+        },
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "fingerprint": "72F3A4EF707403034ED3F8B02564983E947C90F09D474B17C3A9D09323F06AE7",
+          "receipt": "ridge/evt-0009"
+        }
+      ],
+      "outbox": [
+        {
+          "tenant": "harbor",
+          "event_id": "evt-0007",
+          "sku": "00417",
+          "delta": 7,
+          "state": "blocked",
+          "claims": 2,
+          "redrives": 0
+        },
+        {
+          "tenant": "harbor",
+          "event_id": "evt-0008",
+          "sku": "00417",
+          "delta": -2,
+          "state": "sent",
+          "claims": 1,
+          "redrives": 0
+        },
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0007",
+          "sku": "00417",
+          "delta": 11,
+          "state": "blocked",
+          "claims": 1,
+          "redrives": 0
+        },
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "sku": "00417",
+          "delta": 4,
+          "state": "sent",
+          "claims": 1,
+          "redrives": 0
+        }
+      ],
+      "effects": [
+        {
+          "tenant": "harbor",
+          "event_id": "evt-0007",
+          "sku": "00417",
+          "delta": 7
+        },
+        {
+          "tenant": "harbor",
+          "event_id": "evt-0008",
+          "sku": "00417",
+          "delta": -2
+        },
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "sku": "00417",
+          "delta": 4
+        }
+      ],
+      "inventory": [
+        {
+          "tenant": "harbor",
+          "sku": "00417",
+          "units": 5
+        },
+        {
+          "tenant": "ridge",
+          "sku": "00417",
+          "units": 4
+        }
+      ],
+      "deliveries": [
+        {
+          "sequence": 1,
+          "tenant": "harbor",
+          "event_id": "evt-0007",
+          "sku": "00417",
+          "delta": 7,
+          "outcome": "committed_response_lost"
+        },
+        {
+          "sequence": 2,
+          "tenant": "harbor",
+          "event_id": "evt-0008",
+          "sku": "00417",
+          "delta": -2,
+          "outcome": "applied"
+        },
+        {
+          "sequence": 3,
+          "tenant": "ridge",
+          "event_id": "evt-0007",
+          "sku": "00417",
+          "delta": 11,
+          "outcome": "rejected"
+        },
+        {
+          "sequence": 4,
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "sku": "00417",
+          "delta": 4,
+          "outcome": "applied"
+        }
+      ]
+    },
+    "otherTenantBefore": {
+      "inbox": [
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0007",
+          "fingerprint": "2492C52061FD03225CD76F889535EF47CE2441AFF39FCC286926CCDCAA685D32",
+          "receipt": "ridge/evt-0007"
+        },
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "fingerprint": "72F3A4EF707403034ED3F8B02564983E947C90F09D474B17C3A9D09323F06AE7",
+          "receipt": "ridge/evt-0009"
+        }
+      ],
+      "outbox": [
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0007",
+          "sku": "00417",
+          "delta": 11,
+          "state": "blocked",
+          "claims": 1,
+          "redrives": 0
+        },
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "sku": "00417",
+          "delta": 4,
+          "state": "sent",
+          "claims": 1,
+          "redrives": 0
+        }
+      ],
+      "effects": [
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "sku": "00417",
+          "delta": 4
+        }
+      ],
+      "inventory": [
+        {
+          "tenant": "ridge",
+          "sku": "00417",
+          "units": 4
+        }
+      ],
+      "deliveries": [
+        {
+          "sequence": 3,
+          "tenant": "ridge",
+          "event_id": "evt-0007",
+          "sku": "00417",
+          "delta": 11,
+          "outcome": "rejected"
+        },
+        {
+          "sequence": 4,
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "sku": "00417",
+          "delta": 4,
+          "outcome": "applied"
+        }
+      ]
+    },
+    "otherTenantAfter": {
+      "inbox": [
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0007",
+          "fingerprint": "2492C52061FD03225CD76F889535EF47CE2441AFF39FCC286926CCDCAA685D32",
+          "receipt": "ridge/evt-0007"
+        },
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "fingerprint": "72F3A4EF707403034ED3F8B02564983E947C90F09D474B17C3A9D09323F06AE7",
+          "receipt": "ridge/evt-0009"
+        }
+      ],
+      "outbox": [
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0007",
+          "sku": "00417",
+          "delta": 11,
+          "state": "blocked",
+          "claims": 1,
+          "redrives": 0
+        },
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "sku": "00417",
+          "delta": 4,
+          "state": "sent",
+          "claims": 1,
+          "redrives": 0
+        }
+      ],
+      "effects": [
+        {
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "sku": "00417",
+          "delta": 4
+        }
+      ],
+      "inventory": [
+        {
+          "tenant": "ridge",
+          "sku": "00417",
+          "units": 4
+        }
+      ],
+      "deliveries": [
+        {
+          "sequence": 3,
+          "tenant": "ridge",
+          "event_id": "evt-0007",
+          "sku": "00417",
+          "delta": 11,
+          "outcome": "rejected"
+        },
+        {
+          "sequence": 4,
+          "tenant": "ridge",
+          "event_id": "evt-0009",
+          "sku": "00417",
+          "delta": 4,
+          "outcome": "applied"
+        }
+      ]
+    }
+  },
+  "final": {
+    "inbox": [
+      {
+        "tenant": "harbor",
+        "event_id": "evt-0007",
+        "fingerprint": "B2CFA389967190E9B0938B2C9A80A8FE0B5309C10403C48F6CF4941974E4B467",
+        "receipt": "harbor/evt-0007"
+      },
+      {
+        "tenant": "harbor",
+        "event_id": "evt-0008",
+        "fingerprint": "20E7ECF56478AC84E602E1FBC6D261C146CF194022C55E29791B8D12D9E8F722",
+        "receipt": "harbor/evt-0008"
+      },
+      {
+        "tenant": "ridge",
+        "event_id": "evt-0007",
+        "fingerprint": "2492C52061FD03225CD76F889535EF47CE2441AFF39FCC286926CCDCAA685D32",
+        "receipt": "ridge/evt-0007"
+      },
+      {
+        "tenant": "ridge",
+        "event_id": "evt-0009",
+        "fingerprint": "72F3A4EF707403034ED3F8B02564983E947C90F09D474B17C3A9D09323F06AE7",
+        "receipt": "ridge/evt-0009"
+      }
+    ],
+    "outbox": [
+      {
+        "tenant": "harbor",
+        "event_id": "evt-0007",
+        "sku": "00417",
+        "delta": 7,
+        "state": "sent",
+        "claims": 3,
+        "redrives": 1
+      },
+      {
+        "tenant": "harbor",
+        "event_id": "evt-0008",
+        "sku": "00417",
+        "delta": -2,
+        "state": "sent",
+        "claims": 1,
+        "redrives": 0
+      },
+      {
+        "tenant": "ridge",
+        "event_id": "evt-0007",
+        "sku": "00417",
+        "delta": 11,
+        "state": "blocked",
+        "claims": 1,
+        "redrives": 0
+      },
+      {
+        "tenant": "ridge",
+        "event_id": "evt-0009",
+        "sku": "00417",
+        "delta": 4,
+        "state": "sent",
+        "claims": 1,
+        "redrives": 0
+      }
+    ],
+    "effects": [
+      {
+        "tenant": "harbor",
+        "event_id": "evt-0007",
+        "sku": "00417",
+        "delta": 7
+      },
+      {
+        "tenant": "harbor",
+        "event_id": "evt-0008",
+        "sku": "00417",
+        "delta": -2
+      },
+      {
+        "tenant": "ridge",
+        "event_id": "evt-0009",
+        "sku": "00417",
+        "delta": 4
+      }
+    ],
+    "inventory": [
+      {
+        "tenant": "harbor",
+        "sku": "00417",
+        "units": 5
+      },
+      {
+        "tenant": "ridge",
+        "sku": "00417",
+        "units": 4
+      }
+    ],
+    "deliveries": [
+      {
+        "sequence": 1,
+        "tenant": "harbor",
+        "event_id": "evt-0007",
+        "sku": "00417",
+        "delta": 7,
+        "outcome": "committed_response_lost"
+      },
+      {
+        "sequence": 2,
+        "tenant": "harbor",
+        "event_id": "evt-0008",
+        "sku": "00417",
+        "delta": -2,
+        "outcome": "applied"
+      },
+      {
+        "sequence": 3,
+        "tenant": "ridge",
+        "event_id": "evt-0007",
+        "sku": "00417",
+        "delta": 11,
+        "outcome": "rejected"
+      },
+      {
+        "sequence": 4,
+        "tenant": "ridge",
+        "event_id": "evt-0009",
+        "sku": "00417",
+        "delta": 4,
+        "outcome": "applied"
+      },
+      {
+        "sequence": 5,
+        "tenant": "harbor",
+        "event_id": "evt-0007",
+        "sku": "00417",
+        "delta": 7,
+        "outcome": "duplicate"
+      }
+    ]
+  }
+}
