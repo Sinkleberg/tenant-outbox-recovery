@@ -1,5 +1,7 @@
 # Tenant outbox recovery
 
+![API retry test. After the response was lost, one inventory event still added seven units just once.](evidence/cover.png)
+
 A deliberately interrupted inventory adjustment, traced from its first API request to its final stock effect. All IDs, tenants, quantities and failures in this example are fictional.
 
 [Open the offline report](index.html) · [View the report image](evidence/recovery-report.png) · [Inspect the captured data](evidence/result.json)
